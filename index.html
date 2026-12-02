@@ -1,108 +1,57 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Fiji Teacher Swap Bank | Pilot 2</title><style> *{box-sizing:border-box}body{margin:0;background:#eff5f5;color:#18343b;font:16px system-ui,sans-serif}header{background:#124c57;color:white;padding:28px 20px}header div,main{max-width:760px;margin:auto}h1{margin:5px 0;font-size:29px}p{line-height:1.5}main{padding:20px}section{background:white;border:1px solid #d7e4e5;border-radius:16px;padding:22px;margin-bottom:16px}label{display:block;font-weight:650;margin:14px 0 5px}input,select,button{font:inherit;padding:12px;border-radius:9px;border:1px solid #a9c0c2;width:100%;background:white}button{background:#12665e;color:white;font-weight:650;cursor:pointer;margin-top:14px;border:0}button.alt{background:#e4eeee;color:#124c57}small{color:#52686b} .notice{background:#fff3d9;padding:12px;border-radius:9px}.hide{display:none}h2{font-size:20px;margin-top:0} .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:520px){.two{grid-template-columns:1fr}} 
+[hidden]{display:none!important}.status{padding:12px;border-radius:9px;background:#e4eeee;white-space:pre-wrap;overflow-wrap:anywhere}.bad{background:#fde4df}.match{border:1px solid #d7e4e5;border-left:4px solid #12665e;border-radius:10px;padding:14px;margin:12px 0}button:disabled{opacity:.5;cursor:not-allowed}.muted{color:#52686b}input[readonly]{background:#eef3f3}.tools{display:flex;gap:10px;flex-wrap:wrap}.tools button{flex:1;min-width:140px} </style></head><body><header><div><small style="color:#bce4e2">FIJI • PRIVATE TRANSFER MATCHING</small><h1>Teacher Swap Bank</h1>Find a compatible two-way swap.<p>Created by Dinesh Prasad</p></div></header><main><p class="notice"><b>Controlled development pilot.</b> Approved test accounts only. No public registration. Use fictional profile information and do not enter real mobile numbers. Saving your profile or preferences resets prior mutual consent.</p><section id="login"><h2>Teacher sign-in</h2><button id="google" type="button">Sign in with Google</button><details><summary>Fictional test account sign-in</summary><form id="loginform"><label for="account">Test account</label><select id="account"><option value="teacher1@exaple.com">Teacher A</option><option value="teacher2@example.com">Teacher B</option></select><label for="password">Test password</label><input id="password" type="password" required autocomplete="current-password"><button>Sign in</button></form></details></section><p id="status" class="status" role="status" aria-live="polite">Sign in to connect to Supabase.</p><div id="dashboard" hidden><section><h2>Your teacher dashboard</h2><p id="welcome"></p><div class="tools"><button id="reload" class="alt">Reload saved information</button><button id="logout" class="alt">Sign out</button></div></section><section><form autocomplete="off" id="form"><h2>1. Personal information</h2><p>Use fictional names and details for testing. Your account email is stored when you save. Contact details are returned only after both eligible teachers express interest.</p><label for="first">First name</label><input id="first" required=""/><label for="middle">Middle name (optional)</label><input id="middle"/><label for="surname">Surname</label><input id="surname" required=""/><label for="email">Email address</label><input id="email" readonly="" required="" type="email"/><label for="mobile">Mobile contact number</label><input id="mobile" placeholder="e.g. +679 followed by your number" type="tel"/><label for="trn">Teacher Registration Number (optional)</label><input id="trn" readonly=""/><label for="contact">Preferred contact method</label><select id="contact"><option>Mobile contact</option><option>Viber</option><option>Email</option></select><h2 style="margin-top:24px">2. Your teaching profile</h2><label for="sector">Education sector</label><select id="sector"><option>Primary</option><option>Secondary</option><option>ECE</option></select><label for="role">Current substantive position</label><select id="role"></select><div class="hide" id="special"><label for="dept">Department</label><select id="dept"></select><div class="hide" id="other"><label for="otherdept">Specify department</label><input id="otherdept"/></div><label for="subject">Teaching specialisation / subject combination</label><input id="subject" placeholder="e.g. Mathematics and Physics"/></div><label for="district">Current education district</label><select id="district"></select><div id="schoolfields"><label for="search">Search school name or code</label><input id="search" placeholder="Start typing your school name"/><label for="school">Current school</label><select id="school" required=""></select><small id="location"></small></div><div class="hide" id="ece"><label for="kindy">Kindergarten name</label><input id="kindy"/><label for="kindyloc">Town / village / locality</label><input id="kindyloc"/><p><small>Kindergarten names can be submitted for administrator review. An approved record is needed before a profile can be saved.</small></p><button class="alt" id="submitkindy" type="button">Submit kindergarten name for review</button><p id="kindyfeedback" class="status" role="status" aria-live="polite" hidden></p></div><h2 style="margin-top:24px">3. Preferred destination</h2><label for="target">Preferred education district</label><select id="target"></select><div id="targetschoolfields"><label for="targetsearch">Search preferred school (optional)</label><input id="targetsearch" placeholder="Filter by name or code"/><label for="targetschool">Preferred school</label><select id="targetschool"></select></div><div class="hide" id="ecetarget"><label for="targetloc">Preferred locality (optional)</label><input id="targetloc"/></div><p><small>Only reciprocal matches with compatible substantive positions and specialisations qualify. Final transfers remain subject to approval.</small></p><h2 style="margin-top:24px">4. Accommodation &amp; infrastructure (optional)</h2><p><small>Self-reported information. Shared only with a compatible teacher after mutual interest. Quarters are not guaranteed and remain subject to SMC approval.</small></p><label for="accommodation">Current accommodation</label><select id="accommodation"><option value="">Not specified</option><option>School quarters</option><option>Private rental</option><option>Own home</option><option>Family residence</option><option>Other</option></select><div class="hide" id="quartersdetails"><label for="availability">Could the incoming teacher occupy the quarters?</label><select id="availability"><option value="">Not specified</option><option>Potentially available — subject to SMC approval</option><option>Not available</option><option>Unsure</option></select><label for="approval">SMC approval status</label><select id="approval"><option value="">Not specified</option><option>Not yet confirmed</option><option>Approval obtained for proposed occupancy</option><option>Not approved</option></select><label for="quartertype">Quarters type</label><select id="quartertype"><option value="">Not specified</option><option>Individual</option><option>Family</option><option>Shared</option></select><label for="bedrooms">Bedrooms</label><select id="bedrooms"><option value="">Not specified</option><option>1</option><option>2</option><option>3</option><option>4 or more</option></select></div><label for="setting">School setting</label><select id="setting"><option value="">Not specified</option><option>Urban</option><option>Peri-urban</option><option>Rural</option><option>Remote inland</option><option>Maritime / island</option></select><label for="internet">Internet availability</label><select id="internet"><option value="">Not specified</option><option>Mobile data</option><option>Fixed broadband / fibre</option><option>Satellite internet</option><option>Multiple options</option><option>Limited / intermittent</option><option>No connection</option></select><label for="power">Electricity supply</label><select id="power"><option value="">Not specified</option><option>EFL CashPower (prepaid)</option><option>EFL postpaid</option><option>Solar</option><option>Generator</option><option>Multiple sources</option><option>No electricity</option><option>Other</option></select><label for="water">Water source</label><select id="water"><option value="">Not specified</option><option>Water Authority of Fiji (WAF)</option><option>Borehole / well</option><option>Rainwater tank</option><option>Village / community supply</option><option>Spring / stream</option><option>Multiple sources</option><option>Other</option></select><label for="reliability">Water reliability</label><select id="reliability"><option value="">Not specified</option><option>Generally reliable</option><option>Intermittent</option><option>Seasonal shortages</option></select><label for="access">School access</label><select id="access"><option value="">Not specified</option><option>Road</option><option>Boat / ferry</option><option>Road and boat</option><option>Walking track</option><option>Other</option></select><label for="needs">School quarters at destination</label><select id="needs"><option value="">Not specified</option><option>Preferred</option><option>Essential for my decision</option><option>Not required</option></select><label for="atm">Distance to nearest ATM (optional)</label><input id="atm" maxlength="150" placeholder="E.g. 15 km or 30 minutes by boat"/><label for="infranotes">Additional infrastructure information (optional)</label><input id="infranotes" maxlength="250" placeholder="Avoid names, phone numbers or identifying details"/><button type="submit">Save test profile and destination</button><p id="savefeedback" class="status" role="status" aria-live="polite" hidden></p></form></section><section><h2>Potential swap matches</h2><button id="refresh" class="alt">Refresh matches</button><div id="matches" aria-live="polite"></div></section></div><section><h2>Confidentiality</h2><p>Controlled pilot only. Matching is a potential swap, not transfer approval. Contact details are returned by the server only with mutual interest. Withdrawal prevents further retrieval but cannot erase information already seen.</p><small>FEMIS 2020 directory; current school names and locations may need review. Accommodation and ATM details are saved privately; partner facility sharing is not enabled yet.</small></section></main><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>const $=id=>document.getElementById(id);
+const url='https://mgphsqqrxkcxpxrocxwh.supabase.co',key='sb_publishable_lfSFRgqa-ADP7q0hf4lnVg_jT8WbMUS';
+const client=window.supabase?.createClient(url,key,{auth:{flowType:"pkce",persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+let user=null,schools=[],positions=[],busy=false;
+const facilities={accommodation:'current_accommodation',availability:'quarters_available',approval:'smc_approval',quartertype:'quarters_type',bedrooms:'bedrooms',setting:'school_setting',internet:'internet_access',power:'electricity_supply',water:'water_supply',reliability:'utility_reliability',access:'road_access',needs:'destination_quarters_required',atm:'atm_distance',infranotes:'infrastructure_notes'};
+function msg(t,bad=false){$('status').textContent=t;$('status').classList.toggle('bad',bad)}
+function feedback(id,t,bad=false){const el=$(id);el.textContent=t;el.classList.toggle('bad',bad);el.hidden=!t;}
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Fiji Teacher Swap Bank</title>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<style>
-body {
-  background: linear-gradient(135deg,#073b4c,#118ab2);
-  color: white;
-  font-family: Arial,sans-serif;
-  text-align: center;
-  padding: 40px 15px;
-  min-height: 100vh;
-  box-sizing: border-box;
-  margin: 0;
+function val(id,v){$(id).value=v??''} function opts(id,arr){$(id).replaceChildren(...arr.map(([v,t])=>new Option(t,v)))}
+function show(id,b){$(id).classList.toggle('hide',!b)}
+function valid(r){if(r.error)throw r.error;return r.data}
+function err(e){return e?.message||String(e)}
+async function action(fn){if(busy)return;busy=true;document.querySelectorAll('button').forEach(b=>b.disabled=true);try{await fn()}catch(e){msg(err(e),true)}finally{busy=false;document.querySelectorAll('button').forEach(b=>b.disabled=false)}}
+function filter(target=false){const d=$(target?'target':'district').value,q=$(target?'targetsearch':'search').value.trim().toLowerCase(),id=target?'targetschool':'school',old=$(id).value;const list=schools.filter(s=>s.sector===$('sector').value&&(d==='Any'||s.education_district===d)&&`${s.school_name} ${s.femis_code??''}`.toLowerCase().includes(q)).sort((a,b)=>a.school_name.localeCompare(b.school_name));opts(id,[['',target?'Any school in selected area':'Select current school'],...list.map(s=>[String(s.id),s.school_name+' — '+s.education_district])]);if([...$(id).options].some(o=>o.value===old))val(id,old);loc()}
+function loc(){const s=schools.find(x=>String(x.id)===$('school').value);$('location').textContent=s?`${s.location??''} | FEMIS ${s.femis_code??'Not recorded'}`:''}
+function role(){const r=positions.find(p=>String(p.id)===$('role').value);const sp=r?.sector==='Secondary'&&['Subject Teacher','Head of Department'].includes(r.position_name);show('special',sp);show('other',sp&&$('dept').value==='Other');$('subject').required=!!sp;$('otherdept').required=!!sp&&$('dept').value==='Other'}
+function sector(){const e=$('sector').value==='ECE',old=$('role').value;opts('role',positions.filter(p=>p.sector===$('sector').value).map(p=>[String(p.id),p.position_name]));if([...$('role').options].some(o=>o.value===old))val('role',old);show('ece',e);show('schoolfields',true);show('ecetarget',e);show('targetschoolfields',true);$('school').required=true;$('kindy').required=false;$('kindyloc').required=false;role();filter();filter(true)}
+function quarters(){show('quartersdetails',$('accommodation').value==='School quarters')}
+$('sector').onchange=sector;$('role').onchange=role;$('dept').onchange=role;$('district').onchange=()=>{filter();feedback('kindyfeedback','')};$('kindy').oninput=$('kindyloc').oninput=()=>feedback('kindyfeedback','');$('search').oninput=()=>filter();$('school').onchange=loc;$('target').onchange=()=>filter(true);$('targetsearch').oninput=()=>filter(true);$('accommodation').onchange=quarters;
+opts('dept',['Mathematics and Physics','Commerce','Science','Languages','Social Science','Computer Studies','Industrial Arts','Agriculture','Home Economics','PEMAC','Other'].map(x=>[x,x==='Other'?'Other / Combined':x]));
+async function load(){
+ schools=valid(await client.from('schools').select('id,femis_code,school_name,sector,education_district,location,locality,division').order('id').limit(1000));
+ positions=valid(await client.from('teacher_positions').select('id,sector,position_name'));
+ const districts=[...new Set(schools.map(s=>s.education_district))].sort();opts('district',districts.map(d=>[d,d]));opts('target',[['Any','Anywhere in Fiji'],...districts.map(d=>[d,d])]);
+ const p=valid(await client.from('teacher_profiles').select('*').eq('user_id',user.id).maybeSingle());
+ const prefs=valid(await client.from('swap_preferences').select('*').eq('user_id',user.id).eq('active',true).order('created_at'));
+ const f=valid(await client.from('teacher_facilities').select('*').eq('user_id',user.id).maybeSingle());
+ $('form').reset();
+ if(!p){
+   val('email',user.email); val('sector','Primary'); sector(); val('target','Any'); filter(true); quarters();
+   $('welcome').textContent=`New pilot profile · ${schools.length} school records available`;
+   $('matches').textContent='Save a fictional profile and destination to check for matches.';
+   msg('You are signed in. Create a test profile.');return;
+ }
+ val('first',p.first_name);val('middle',p.middle_name);val('surname',p.surname);val('email',user.email);val('mobile',p.mobile);val('trn',p.teacher_registration_number);val('contact',p.preferred_contact_method||'Email');
+ const sc=schools.find(s=>s.id===p.current_school_id),pos=positions.find(s=>s.id===p.position_id);if(!sc||!pos)throw Error('School or position missing');val('sector',pos.sector);val('district',sc.education_district);sector();val('role',String(pos.id));val('school',String(sc.id));val('dept',p.department||'Mathematics and Physics');val('otherdept',p.other_department);val('subject',p.specialisation);role();loc();
+ const pref=prefs[0]; if(pref?.destination_type==='District')val('target',pref.destination_value);else if(pref?.destination_type==='School'){const ds=schools.find(s=>s.id===pref.destination_school_id);if(ds)val('target',ds.education_district)}else val('target','Any');filter(true);if(pref?.destination_type==='School')val('targetschool',String(pref.destination_school_id));if(pref?.destination_type==='Locality')val('targetloc',pref.destination_value);
+ for(const [id,col] of Object.entries(facilities)){let v=f?.[col];if(id==='bedrooms'&&v>=4)v='4 or more';if(id==='needs')v=v===true?'Essential for my decision':v===false?'Not required':'';val(id,v)}quarters();
+ $('welcome').textContent=`${p.first_name} ${p.surname} · ${schools.length} school records available`;await matches();msg('Saved test profile loaded.');
 }
-h1 { color: #ffd166; }
-.card {
-  background: white;
-  color: #073b4c;
-  border-radius: 20px;
-  padding: 30px;
-  max-width: 500px;
-  margin: 30px auto;
+async function matches(){const list=valid(await client.rpc('find_my_swap_matches'));$('matches').replaceChildren();if(!list.length){$('matches').textContent='No reciprocal matches at present.';return}for(const m of list){const box=document.createElement('div');box.className='match';const h=document.createElement('strong');h.textContent=m.school_name;const p=document.createElement('p');p.textContent=m.position_name;const status=document.createElement('p');status.textContent='Contact details hidden until checked.';const tools=document.createElement('div');tools.className='tools';for(const [op,title] of [['interest','Express interest'],['withdraw','Withdraw interest'],['contact','View contact details']]){const b=document.createElement('button');b.textContent=title;b.className=op==='withdraw'?'alt':'';b.onclick=()=>action(async()=>{status.textContent='Checking server…';try{const r=valid(await client.rpc('test_swap_contact',{p_recipient:m.match_user_id,p_action:op}));status.textContent=op==='contact'?(r.length?`Mutual consent confirmed\nName: ${r[0].first_name} ${r[0].surname}\nEmail: ${r[0].email}\nMobile: ${r[0].mobile||'Not provided'}`:'Locked — mutual consent required.'):op==='interest'?'Interest saved. Check contact details after both consent.':'Interest withdrawn. Contact details hidden.';status.style.whiteSpace='pre-wrap'}catch(e){status.textContent='Request failed: '+err(e)}});tools.append(b)}box.append(h,p,tools,status);$('matches').append(box)}}
+async function enterSession(session){
+ if(!session){msg('Sign in to connect to Supabase.');return;}
+ user=session.user;
+ try{
+   if(!valid(await client.rpc('swap_pilot_access'))) throw Error('This is a restricted pilot. Public registration is not open.');
+   await load(); $('dashboard').hidden=false; $('login').hidden=true;
+ }catch(e){user=null; await client.auth.signOut({scope:'local'}); throw e;}
 }
-button {
-  background: #087ea4;
-  color: white;
-  padding: 16px 24px;
-  border: none;
-  border-radius: 10px;
-  font-size: 17px;
-  cursor: pointer;
-  width: 100%;
-}
-button:disabled { opacity: 0.5; }
-#status {
-  margin: 20px 0;
-  overflow-wrap: anywhere;
-}
-</style>
-</head>
-<body>
-<h1>🇫🇯 Fiji Teacher Swap Bank</h1>
-<div class="card">
-<h2>Connecting Teachers Across Fiji</h2>
-<p>ECE • Primary • Secondary</p>
-<h3>Pilot Testing</h3>
-<button id="login" disabled>Sign in with Google</button>
-<p id="status" role="status">Checking login...</p>
-<button id="logout" hidden>Sign Out</button>
-<hr>
-<p>Created by Dinesh Prasad</p>
-</div>
-
-<script>
-const client = window.supabase.createClient(
-  'https://mgphsqqrxkcxpxrocxwh.supabase.co',
-  'sb_publishable_lfSFRgqa-ADP7q0hf4lnVg_jT8WbMUS',
-  {
-    auth: {
-      flowType: 'pkce',
-      persistSession: true,
-      detectSessionInUrl: true
-    }
-  }
-);
-
-const statusBox = document.getElementById('status');
-const login = document.getElementById('login');
-const logout = document.getElementById('logout');
-
-client.auth.onAuthStateChange((event,session)=>{
-  login.hidden = !!session;
-  login.disabled = false;
-  logout.hidden = !session;
-  statusBox.textContent = session
-    ? 'Google Sign-In successful!'
-    : 'Please sign in to continue.';
-});
-
-login.onclick = async () => {
-  login.disabled = true;
-  statusBox.textContent = 'Connecting to Google...';
-
-  const {error} = await client.auth.signInWithOAuth({
-    provider: 'google',
-    options: {
-      redirectTo: 'https://dineshsangeeta78-ai.github.io/fiji-teacher-swap-bank/'
-    }
-  });
-
-  if(error){
-    statusBox.textContent = error.message;
-    login.disabled = false;
-  }
-};
-
-logout.onclick = async () => {
-  const {error} = await client.auth.signOut();
-  if(error) statusBox.textContent = error.message;
-};
-</script>
-</body>
-</html>
+$('google').onclick=()=>action(async()=>{msg('Connecting to Google…');valid(await client.auth.signInWithOAuth({provider:'google',options:{redirectTo:'https://dineshsangeeta78-ai.github.io/fiji-teacher-swap-bank/'}}));});
+$('loginform').onsubmit=e=>{e.preventDefault();action(async()=>{if(!client)throw Error('Supabase library could not load. Check internet connection.');const password=$('password').value;$('password').value='';const data=valid(await client.auth.signInWithPassword({email:$('account').value,password}));await enterSession(data.session);})};
+$('logout').onclick=()=>action(async()=>{valid(await client.auth.signOut({scope:'local'}));user=null;$('form').reset();feedback('kindyfeedback','');feedback('savefeedback','');$('matches').replaceChildren();$('dashboard').hidden=true;$('login').hidden=false;msg('Signed out.')});$('reload').onclick=()=>action(load);$('refresh').onclick=()=>action(matches);
+$('submitkindy').onclick=()=>action(async()=>{feedback('kindyfeedback','Submitting…');try{if(!user)throw Error('Sign in first');const name=$('kindy').value.trim(),locality=$('kindyloc').value.trim();if(!name||!locality)throw Error('Enter a fictional kindergarten name and locality.');const r=await client.from('school_submissions').insert({school_name:name,sector:'ECE',education_district:$('district').value,locality,user_id:user.id});if(r.error?.code==='23505'){feedback('kindyfeedback','This kindergarten has already been submitted for review. Please wait for administrator approval.');return;}valid(r);const message='Submission received. Status: Pending administrator review. Your existing profile has not changed.';feedback('kindyfeedback',message);msg(message);}catch(e){feedback('kindyfeedback','Submission failed: '+err(e),true);}});
+$('form').onsubmit=e=>{e.preventDefault();action(async()=>{feedback('savefeedback','');try{if(!user)throw Error('Sign in first');const target=$('targetschool').value,loc=$('sector').value==='ECE'?$('targetloc').value.trim():'';const f=Object.fromEntries(Object.entries(facilities).map(([id,col])=>[col,$(id).value]));f.bedrooms=f.bedrooms==='4 or more'?'4':f.bedrooms;f.destination_quarters_required=f.destination_quarters_required==='Essential for my decision'?'true':f.destination_quarters_required==='Not required'?'false':'';if($('accommodation').value!=='School quarters')for(const k of ['quarters_available','smc_approval','quarters_type','bedrooms'])f[k]='';const p={first_name:$('first').value,middle_name:$('middle').value,surname:$('surname').value,mobile:$('mobile').value,preferred_contact_method:$('contact').value,position_id:$('role').value,current_school_id:$('school').value,department:$('dept').value,other_department:$('otherdept').value,specialisation:$('subject').value,destination_type:target?'School':loc?'Locality':$('target').value==='Any'?'Anywhere':'District',destination_school_id:target,destination_value:loc||$('target').value,facilities:f};if(!confirm('Save this pilot profile? Your sign-in email will be stored and previous swap consent will be reset. Use fictional details only.'))return;feedback('savefeedback','Saving…');valid(await client.rpc('save_my_pilot_profile',{p}));$('matches').replaceChildren();feedback('savefeedback','Profile saved. Reloading your information…');try{await load();}catch(e){feedback('savefeedback','Profile saved, but reloading failed: '+err(e),true);return;}const message='Test profile and destination saved successfully. Previous consent reset.';feedback('savefeedback',message);msg(message);}catch(e){feedback('savefeedback','Save failed: '+err(e),true);}})};
+if(!client)msg('Supabase library unavailable. Check your internet connection.',true); else action(async()=>{const data=valid(await client.auth.getSession());await enterSession(data.session);});
+</script></body></html>
