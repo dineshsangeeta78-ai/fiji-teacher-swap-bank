@@ -71,7 +71,7 @@ async function enterSession(session){
    await load(); $('dashboard').hidden=false; $('login').hidden=true;
  }catch(e){clearPrivateView(); user=null; $('login').hidden=false; await client.auth.signOut({scope:'local'}); throw e;}
 }
-$('google').onclick=()=>action(async()=>{if(!client)throw Error('Supabase library unavailable. Check your internet connection.');msg('Connecting to Google…');valid(await client.auth.signInWithOAuth({provider:'google',options:{redirectTo:'https://dineshsangeeta78-ai.github.io/fiji-teacher-swap-bank/'}}));});
+$('google').onclick=()=>action(async()=>{if(!client)throw Error('Supabase library unavailable. Check your internet connection.');msg('Connecting to Google…');valid(await client.auth.signInWithOAuth({provider:'google',options:{queryParams:{prompt:'select_account'},redirectTo:'https://dineshsangeeta78-ai.github.io/fiji-teacher-swap-bank/'}}));});
 $('requestApproval').onclick=()=>action(async()=>{
  if(!user)throw Error('Sign in first.');
  const status=valid(await client.rpc('request_teacher_registration'));
